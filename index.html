@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthMediQ — Corporate Nurse Staffing Portal</title>
+<meta name="description" content="HealthMediQ is the corporate nurse staffing platform that turns booking time from hours into minutes — verified nurses, transparent billing, live duty tracking.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="pulse-cursor" id="pulseCursor"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <img src="assets/logo.jpg" alt="HealthMediQ logo" class="brand-logo">
+      <span class="brand-text">Health<span class="brand-accent">Medi</span>Q</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#product">Product</a>
+      <a href="#modules">Modules</a>
+      <a href="#design-system">Design&nbsp;System</a>
+      <a href="#security">Security</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#docs">Blueprint</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language" title="English / हिंदी">
+        <span class="lang-en active">EN</span><span class="lang-sep">/</span><span class="lang-hi">हि</span>
+      </button>
+      <a href="#booking" class="btn btn-primary btn-sm">+ Book a Nurse</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav-pulse-line"></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <svg class="hero-ekg" viewBox="0 0 1600 220" preserveAspectRatio="none">
+      <path id="ekgPath" d="M0,110 L260,110 L300,110 L330,40 L365,190 L400,20 L430,150 L460,110 L1600,110" fill="none" stroke="url(#ekgGrad)" stroke-width="3"/>
+      <defs>
+        <linearGradient id="ekgGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#EA580C" stop-opacity="0"/>
+          <stop offset="45%" stop-color="#FB7A3C"/>
+          <stop offset="55%" stop-color="#22D3EE"/>
+          <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="hero-grid-overlay"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> Live status · 3 nurses on duty right now</div>
+      <h1 class="hero-title">Nurse staffing,<br>compressed from <span class="strike">hours</span> to <span class="hero-highlight">minutes.</span></h1>
+      <p class="hero-sub">HealthMediQ is the corporate portal hospitals use to book verified nurses, watch every shift live, and settle invoices without a single surprise line item.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary btn-lg">Try the booking flow →</a>
+        <a href="#product" class="btn btn-outline btn-lg">See the live dashboard</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-count="4" data-suffix="h">0</span><span class="stat-label">Admin assignment SLA</span></div>
+        <div class="stat"><span class="stat-num" data-count="2" data-suffix="h">0</span><span class="stat-label">Emergency replacement SLA</span></div>
+        <div class="stat"><span class="stat-num" data-count="99.9" data-suffix="%">0</span><span class="stat-label">Platform uptime target</span></div>
+        <div class="stat"><span class="stat-num" data-count="256" data-prefix="AES-">0</span><span class="stat-label">Encryption at rest</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-card kpi-float">
+        <div class="kpi-float-row">
+          <div>
+            <div class="kpi-float-label">Active nurses today</div>
+            <div class="kpi-float-num">3</div>
+            <div class="kpi-float-sub">ICU ×2 · Gen Ward ×1</div>
+          </div>
+          <div class="kpi-ring"><span>78%</span></div>
+        </div>
+      </div>
+      <div class="floating-card notif-float">
+        <div class="notif-dot"></div>
+        <div>
+          <div class="notif-title">Priya Sharma assigned</div>
+          <div class="notif-sub">ICU Ward B · reports 7:00 AM · 2m ago</div>
+        </div>
+      </div>
+      <div class="floating-card price-float">
+        <div class="price-float-label">8‑Hour Shift · Most Booked</div>
+        <div class="price-float-num">₹600</div>
+        <div class="price-float-sub">GNM Experienced · Nagpur · 50–100 beds</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span></span>Scroll</div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee-wrap" aria-hidden="true">
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Private Hospitals</span><span>·</span><span>Multispeciality Centres</span><span>·</span><span>Nursing Homes</span><span>·</span><span>Diagnostic Centres</span><span>·</span><span>Corporate Clinics</span><span>·</span><span>Day Care Centres</span><span>·</span><span>Government Hospitals</span><span>·</span>
+      <span>Private Hospitals</span><span>·</span><span>Multispeciality Centres</span><span>·</span><span>Nursing Homes</span><span>·</span><span>Diagnostic Centres</span><span>·</span><span>Corporate Clinics</span><span>·</span><span>Day Care Centres</span><span>·</span><span>Government Hospitals</span><span>·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT / LIVE DASHBOARD ============ -->
+<section class="section" id="product">
+  <div class="section-head">
+    <div class="eyebrow eyebrow-dark">Module 01 · Dashboard</div>
+    <h2 class="section-title">The hospital's nerve centre, in one screen.</h2>
+    <p class="section-sub">Every KPI, every active nurse, every pending action — accessible in a single click, updated live. This is a working preview of the actual M1 layout.</p>
+  </div>
+
+  <div class="dash-shell">
+    <div class="dash-topbar">
+      <div class="dash-topbar-left">
+        <img src="assets/logo.jpg" class="dash-logo" alt="">
+        <span class="dash-hospital">City Hospital, Nagpur</span>
+        <span class="dash-badge">Corporate Portal</span>
+      </div>
+      <div class="dash-topbar-right">
+        <button class="btn btn-primary btn-sm" id="dashBookBtn">+ Book Nurse</button>
+        <button class="icon-btn" title="Calendar">📅</button>
+        <button class="icon-btn bell" title="Notifications" id="bellBtn">🔔<span class="bell-count">3</span></button>
+        <div class="avatar">CH</div>
+      </div>
+    </div>
+
+    <div class="dash-kpis" id="dashKpis">
+      <!-- injected by JS -->
+    </div>
+
+    <div class="dash-main">
+      <div class="dash-col dash-nurses">
+        <div class="dash-col-head">
+          <h4>Today's Active Nurses</h4>
+          <a href="#modules" data-module="4">View all →</a>
+        </div>
+        <div class="nurse-row">
+          <div class="nurse-avatar teal">PS</div>
+          <div class="nurse-info">
+            <div class="nurse-name">Priya Sharma <span class="chip chip-teal">GNM Exp</span></div>
+            <div class="nurse-meta">ICU Ward B · 7AM–3PM</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:81%"></div></div>
+            <div class="nurse-progress-label">6h 30m / 8h · <span class="dot-on">● On Duty</span></div>
+          </div>
+        </div>
+        <div class="nurse-row">
+          <div class="nurse-avatar gray">SD</div>
+          <div class="nurse-info">
+            <div class="nurse-name">Sunita Devi <span class="chip chip-gray">ANM Exp</span></div>
+            <div class="nurse-meta">General Ward · 7AM–3PM</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+            <div class="nurse-progress-label">4h 48m / 8h · <span class="dot-on">● On Duty</span></div>
+          </div>
+        </div>
+        <div class="nurse-row">
+          <div class="nurse-avatar purple">RP</div>
+          <div class="nurse-info">
+            <div class="nurse-name">Reena Patil <span class="chip chip-purple">BSc ICU</span></div>
+            <div class="nurse-meta">ICU Ward B · 7AM–3PM</div>
+            <div class="progress-bar"><div class="progress-fill starting" style="width:8%"></div></div>
+            <div class="nurse-progress-label">Starting in 22m · <span class="dot-soon">● Starting Soon</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-col dash-requests">
+        <div class="dash-col-head">
+          <h4>Recent Requests</h4>
+          <a href="#modules" data-module="3">View all →</a>
+        </div>
+        <div class="req-row"><span class="status-dot amber"></span><div class="req-info"><span class="req-id">HMQ-2025-1045</span><span class="req-meta">GNM Exp · ICU · 8h</span></div><span class="badge badge-pending">Pending</span></div>
+        <div class="req-row"><span class="status-dot blue"></span><div class="req-info"><span class="req-id">HMQ-2025-1044</span><span class="req-meta">ANM Exp · Gen Ward · 8h</span></div><span class="badge badge-assigned">Assigned</span></div>
+        <div class="req-row"><span class="status-dot green"></span><div class="req-info"><span class="req-id">HMQ-2025-1042</span><span class="req-meta">BSc ICU · OT · 12h</span></div><span class="badge badge-active">Active</span></div>
+        <div class="req-row"><span class="status-dot gray"></span><div class="req-info"><span class="req-id">HMQ-2025-1039</span><span class="req-meta">GNM Junior · Ward C · 6h</span></div><span class="badge badge-completed">Completed</span></div>
+      </div>
+    </div>
+
+    <div class="dash-bottom">
+      <div class="dash-bottom-col">
+        <h5>Quick Actions</h5>
+        <button class="qa-btn qa-primary">+ Book a Nurse</button>
+        <button class="qa-btn">📋 View My Requests</button>
+        <button class="qa-btn">📊 Download Report</button>
+        <button class="qa-btn">📞 Call Support</button>
+      </div>
+      <div class="dash-bottom-col">
+        <h5>7‑Day Overview</h5>
+        <div class="mini-cal" id="miniCal"></div>
+      </div>
+      <div class="dash-bottom-col">
+        <h5>Notifications <span class="badge-count">3</span></h5>
+        <div class="notif-line"><span>👩‍⚕️</span> Priya assigned for 25 Feb <em>2h ago</em></div>
+        <div class="notif-line"><span>💳</span> Invoice ₹4,480 due in 3 days <em>5h ago</em></div>
+        <div class="notif-line"><span>⭐</span> Rate Sunita Devi's last duty <em>1d ago</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING WIZARD ============ -->
+<section class="section section-dark" id="booking">
+  <div class="section-head">
+    <div class="eyebrow eyebrow-light">Module 02 · Search &amp; Book</div>
+    <h2 class="section-title light">The four‑step wizard that runs the business.</h2>
+    <p class="section-sub light">This is a fully working simulation of the real flow — fill it in, pick a nurse, and submit.</p>
+  </div>
+
+  <div class="wizard-shell">
+    <div class="wizard-steps" id="wizardSteps">
+      <div class="wstep active" data-step="1"><span class="wstep-dot">1</span>Your Requirement</div>
+      <div class="wstep" data-step="2"><span class="wstep-dot">2</span>Choose a Nurse</div>
+      <div class="wstep" data-step="3"><span class="wstep-dot">3</span>Review &amp; Confirm</div>
+      <div class="wstep" data-step="4"><span class="wstep-dot">4</span>Request Submitted</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="wpanel active" id="wpanel-1">
+      <div class="w-grid">
+        <label class="w-field">
+          <span>Hospital / Clinic Name</span>
+          <input type="text" id="f-hospital" value="City Hospital, Nagpur" placeholder="e.g. City Hospital, Nagpur">
+        </label>
+        <label class="w-field">
+          <span>City</span>
+          <select id="f-city">
+            <option>Nagpur</option><option>Mumbai</option><option>Navi Mumbai</option><option>Pune</option><option>Panvel</option>
+          </select>
+        </label>
+        <label class="w-field">
+          <span>Nurse Category</span>
+          <select id="f-category">
+            <option>ANM Fresher (0–3 yr)</option>
+            <option>ANM Experienced (3+ yr)</option>
+            <option>GNM Junior (0–2 yr)</option>
+            <option selected>GNM Experienced (3–5 yr)</option>
+            <option>GNM ICU/OT Specialist (3–5 yr)</option>
+            <option>BSc Nursing ICU/OT (3–6 yr)</option>
+          </select>
+        </label>
+        <label class="w-field">
+          <span>Number of Nurses</span>
+          <div class="stepper">
+            <button type="button" id="stepMinus">−</button>
+            <input type="text" id="f-count" value="1" readonly>
+            <button type="button" id="stepPlus">+</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="w-field-full">
+        <span>Shift Duration</span>
+        <div class="pill-select" id="shiftDuration">
+          <button type="button" data-val="6H">6 Hours</button>
+          <button type="button" data-val="8H" class="active">8 Hours ★ Most Common</button>
+          <button type="button" data-val="12H">12 Hours</button>
+          <button type="button" data-val="24H">24 Hours</button>
+        </div>
+      </div>
+
+      <div class="w-field-full">
+        <span>Specialization Needed</span>
+        <div class="chip-select" id="specChips">
+          <button type="button">General Ward</button>
+          <button type="button" class="active">ICU</button>
+          <button type="button">OT</button>
+          <button type="button">Emergency</button>
+          <button type="button">Maternity</button>
+          <button type="button">Pediatrics</button>
+        </div>
+      </div>
+
+      <div class="w-actions">
+        <span class="w-hint">Save as draft</span>
+        <button class="btn btn-primary btn-lg" id="toStep2">Find Matching Nurses →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="wpanel" id="wpanel-2">
+      <div class="results-bar">
+        <span><strong id="resultCount">3</strong> nurses found for your requirement in <span id="resultCity">Nagpur</span></span>
+        <select id="sortSelect" class="sort-select">
+          <option>Best Match</option><option>Rating: High to Low</option><option>Price: Low to High</option>
+        </select>
+      </div>
+      <div class="nurse-grid" id="nurseGrid"></div>
+      <div class="w-actions">
+        <button class="btn btn-outline" id="backTo1">← Back</button>
+        <button class="btn btn-primary btn-lg" id="toStep3" disabled>Proceed with Selected Nurse →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="wpanel" id="wpanel-3">
+      <div class="review-card">
+        <div class="review-row"><span>Selected Nurse</span><strong id="reviewNurse">—</strong></div>
+        <div class="review-row"><span>Category</span><strong id="reviewCategory">—</strong></div>
+        <div class="review-row"><span>Shift</span><strong id="reviewShift">8 Hours · Morning</strong></div>
+        <div class="review-row"><span>Hospital</span><strong id="reviewHospital">City Hospital, Nagpur</strong></div>
+        <div class="review-row"><span>Rate</span><strong id="reviewRate">—</strong></div>
+        <div class="review-divider"></div>
+        <div class="review-row total"><span>Estimated Total (7 days)</span><strong id="reviewTotal">—</strong></div>
+        <div class="info-box">Final pricing is confirmed by the HealthMediQ admin after assignment. Long‑term bookings may qualify for additional discounts.</div>
+      </div>
+      <label class="w-field-full">
+        <span>Nurse Reporting Instructions (optional)</span>
+        <textarea placeholder="e.g. Report to Ward Sister Meena at ICU Ward B entrance at 7AM sharp" rows="3"></textarea>
+      </label>
+      <div class="w-actions">
+        <button class="btn btn-outline" id="backTo2">← Back</button>
+        <button class="btn btn-primary btn-lg" id="submitBooking">Submit Booking Request →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="wpanel" id="wpanel-4">
+      <div class="success-block">
+        <div class="success-check">✓</div>
+        <h3>Request submitted</h3>
+        <div class="request-id-box">Request ID <strong id="genRequestId">HMQ-2025-0000</strong><button id="copyId" title="Copy">⧉</button></div>
+        <div class="timeline-mini">
+          <div><span class="tstep done">1</span>Admin reviews within 4 hours</div>
+          <div><span class="tstep">2</span>Nurse assigned · SMS &amp; email sent</div>
+          <div><span class="tstep">3</span>Nurse reports on start date</div>
+          <div><span class="tstep">4</span>Rate nurse · receive invoice</div>
+        </div>
+        <div class="w-actions center">
+          <button class="btn btn-outline" id="bookAnother">Book Another Nurse</button>
+          <a href="#top" class="btn btn-primary">Go to Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULES ============ -->
+<section class="section" id="modules">
+  <div class="section-head">
+    <div class="eyebrow eyebrow-dark">Part C · Full Platform</div>
+    <h2 class="section-title">Ten modules. One connected workflow.</h2>
+    <p class="section-sub">From first booking to final invoice — every screen a hospital touches, mapped and specified.</p>
+  </div>
+  <div class="module-grid" id="moduleGrid"></div>
+</section>
+
+<!-- ============ DESIGN SYSTEM ============ -->
+<section class="section" id="design-system">
+  <div class="section-head">
+    <div class="eyebrow eyebrow-dark">Part B · Design System</div>
+    <h2 class="section-title">Built on one disciplined system.</h2>
+    <p class="section-sub">Colour, type and components — the same tokens power every screen in this document and the live product.</p>
+  </div>
+
+  <div class="ds-block">
+    <h4 class="ds-subhead">Colour palette</h4>
+    <div class="swatch-grid" id="swatchGrid"></div>
+  </div>
+
+  <div class="ds-block">
+    <h4 class="ds-subhead">Typography</h4>
+    <div class="type-scale">
+      <div class="type-row"><span class="type-label">H1 / Sora 700</span><span class="type-sample" style="font-family:Sora;font-weight:700;font-size:2.4rem;color:#0891B2">Nurse booking, minutes not hours</span></div>
+      <div class="type-row"><span class="type-label">H2 / Sora 600</span><span class="type-sample" style="font-family:Sora;font-weight:600;font-size:1.7rem">Every module, fully specified</span></div>
+      <div class="type-row"><span class="type-label">Body / Inter 400</span><span class="type-sample" style="font-family:Inter;font-size:1rem">Hospital‑specific rate card visible before every booking — zero surprise invoices.</span></div>
+      <div class="type-row"><span class="type-label">Mono / IBM Plex Mono</span><span class="type-sample" style="font-family:'IBM Plex Mono',monospace;font-size:0.95rem">HMQ-2025-1045 · INV-HMQ-2025-105</span></div>
+    </div>
+  </div>
+
+  <div class="ds-block">
+    <h4 class="ds-subhead">Components</h4>
+    <div class="component-showcase">
+      <div class="comp-card">
+        <p class="comp-label">Buttons</p>
+        <div class="comp-row">
+          <button class="btn btn-primary btn-sm">Primary</button>
+          <button class="btn btn-outline btn-sm">Secondary</button>
+          <button class="btn btn-danger btn-sm">Danger</button>
+        </div>
+      </div>
+      <div class="comp-card">
+        <p class="comp-label">Status badges</p>
+        <div class="comp-row">
+          <span class="badge badge-pending">Pending</span>
+          <span class="badge badge-assigned">Assigned</span>
+          <span class="badge badge-active">Active</span>
+          <span class="badge badge-completed">Completed</span>
+          <span class="badge badge-overdue">Overdue</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <p class="comp-label">Input states</p>
+        <div class="comp-row comp-inputs">
+          <input class="mini-input" placeholder="Default">
+          <input class="mini-input focus-demo" placeholder="Focus" readonly>
+          <input class="mini-input error-demo" placeholder="Error" readonly>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section class="section section-navy" id="security">
+  <div class="section-head">
+    <div class="eyebrow eyebrow-light">Part D · Security &amp; Compliance</div>
+    <h2 class="section-title light">Healthcare‑grade, by default.</h2>
+    <p class="section-sub light">Every rule enforced at the backend — never just hidden on the frontend.</p>
+  </div>
+  <div class="sec-grid">
+    <div class="sec-card"><div class="sec-icon">🔐</div><h5>AES‑256 at rest</h5><p>Nurse records, hospital data and documents encrypted in storage.</p></div>
+    <div class="sec-card"><div class="sec-icon">🔒</div><h5>TLS 1.3 in transit</h5><p>Every API call over HTTPS, HSTS enforced, no exceptions.</p></div>
+    <div class="sec-card"><div class="sec-icon">📲</div><h5>Two‑factor auth</h5><p>Password plus SMS OTP for login, payments and contract signing.</p></div>
+    <div class="sec-card"><div class="sec-icon">🧩</div><h5>Role‑based access</h5><p>5 roles, enforced in API middleware — not just route guards.</p></div>
+    <div class="sec-card"><div class="sec-icon">🗂️</div><h5>Audit logs</h5><p>Every sensitive action logged with user, action, IP and device.</p></div>
+    <div class="sec-card"><div class="sec-icon">🇮🇳</div><h5>India data residency</h5><p>Hosted in AWS ap‑south‑1, aligned with the DPDP Act 2023.</p></div>
+  </div>
+  <div class="compliance-strip">
+    <span class="comp-badge">HIPAA‑aligned</span>
+    <span class="comp-badge">GDPR‑ready</span>
+    <span class="comp-badge">DPDP Act 2023</span>
+    <span class="comp-badge">WCAG 2.1 AA</span>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="section" id="roadmap">
+  <div class="section-head">
+    <div class="eyebrow eyebrow-dark">Part G · Build Plan</div>
+    <h2 class="section-title">Three phases to 500 hospitals.</h2>
+    <p class="section-sub">MVP first, live tracking and reporting next, then organisation‑scale contracts and the native app.</p>
+  </div>
+  <div class="roadmap-track" id="roadmapTrack"></div>
+
+  <div class="ds-block">
+    <h4 class="ds-subhead">Technology stack</h4>
+    <div class="stack-grid" id="stackGrid"></div>
+  </div>
+</section>
+
+<!-- ============ BLUEPRINT / DOCS ============ -->
+<section class="section section-alt" id="docs">
+  <div class="section-head">
+    <div class="eyebrow eyebrow-dark">Reference</div>
+    <h2 class="section-title">The complete blueprint, indexed.</h2>
+    <p class="section-sub">Every part of the original specification document, organised for quick lookup — API contracts included.</p>
+  </div>
+
+  <div class="docs-shell">
+    <div class="accordion" id="accordion"></div>
+  </div>
+</section>
+
+<!-- ============ DEPLOY ============ -->
+<section class="section section-dark" id="deploy">
+  <div class="section-head">
+    <div class="eyebrow eyebrow-light">Ship it</div>
+    <h2 class="section-title light">Live on GitHub Pages in under five minutes.</h2>
+  </div>
+  <div class="deploy-grid">
+    <div class="deploy-step"><span class="deploy-num">01</span><h5>Create the repository</h5><p>Push this folder to a new GitHub repo — e.g. <code>healthmediq-portal</code>. Keep <code>index.html</code> at the root.</p></div>
+    <div class="deploy-step"><span class="deploy-num">02</span><h5>Enable Pages</h5><p>Repo → <strong>Settings → Pages</strong> → Source: <strong>Deploy from a branch</strong> → Branch: <strong>main</strong> / <code>root</code> → Save.</p></div>
+    <div class="deploy-step"><span class="deploy-num">03</span><h5>Go live</h5><p>GitHub builds the site at <code>https://&lt;username&gt;.github.io/healthmediq-portal/</code> in about a minute.</p></div>
+    <div class="deploy-step"><span class="deploy-num">04</span><h5>Custom domain (optional)</h5><p>Add a <code>CNAME</code> file with your domain, then point a DNS <code>CNAME</code> record to <code>&lt;username&gt;.github.io</code>.</p></div>
+  </div>
+  <pre class="code-block">git init
+git add .
+git commit -m "HealthMediQ portal — v1"
+git branch -M main
+git remote add origin https://github.com/&lt;username&gt;/healthmediq-portal.git
+git push -u origin main</pre>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.jpg" alt="HealthMediQ" class="footer-logo">
+      <p>Nurse booking, compressed from hours to minutes.</p>
+    </div>
+    <div class="footer-col">
+      <h6>Company</h6>
+      <p>HealthMediQ<br>Founder — Sumit Raut</p>
+      <p>Plot No. 320, Ward No. 31,<br>Suraj Chowk, Gondia,<br>Maharashtra 441601</p>
+    </div>
+    <div class="footer-col">
+      <h6>Contact</h6>
+      <p>+91 8657386128<br>+91 9930372225<br>support@healthmediq.in</p>
+    </div>
+    <div class="footer-col">
+      <h6>Registration</h6>
+      <p>Reg. No. NG000011200<br>PAN AASFH2953B</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 HealthMediQ. Corporate Nurse Portal — Design Blueprint v2.0.</div>
+</footer>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
